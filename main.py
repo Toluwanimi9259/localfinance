@@ -76,7 +76,7 @@ async def chat(request: ChatRequest):
     Ties together Granite 4, tool calling, and embedded search.
     """
     try:
-        reply_text, updated_history = chat_with_granite(request.messages)
+        reply_text, updated_history = await chat_with_granite(request.messages)
         return ChatResponse(reply=reply_text, history=updated_history)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error processing chat: {str(e)}")
